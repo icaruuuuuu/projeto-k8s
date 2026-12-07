@@ -1,8 +1,6 @@
 # Deploy de Aplicação Fullstack em Kubernetes (Kind)
+Ícaro Machado da Silva
 
-## Integrantes da Equipe
-- [Seu Nome Completo]
-- [Nome do Integrante 2 (se houver)]
 
 ## Objetivo
 Realizar o deploy completo de uma aplicação fullstack (**React + Flask + PostgreSQL**) em um cluster Kubernetes local (`kind`), garantindo alta disponibilidade, separação de ambientes via namespaces, configuração desacoplada com ConfigMap e Secrets, persistência de dados em volume dedicado e exposição externa via NGINX Ingress Controller.
