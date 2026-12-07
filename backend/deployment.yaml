@@ -18,13 +18,29 @@ spec:
       containers:
         - name: backend
           image: icaruuuuuu/projeto01-backend:latest
+
           ports:
             - containerPort: 5000
+
           envFrom:
             - configMapRef:
                 name: backend-config
             - secretRef:
                 name: backend-secret
+
+          readinessProbe:
+            httpGet:
+              path: /api/mensagens
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /api/mensagens
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 20
 
 ---
 apiVersion: v1

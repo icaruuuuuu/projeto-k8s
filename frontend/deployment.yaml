@@ -19,8 +19,24 @@ spec:
       containers:
         - name: frontend
           image: icaruuuuuu/projeto01-frontend:latest
+
           ports:
             - containerPort: 80
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 20
+
 
 ---
 apiVersion: v1
