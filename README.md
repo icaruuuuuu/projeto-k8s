@@ -33,7 +33,7 @@ kind create cluster --name projeto-k8s --config kind-config.yaml
 
 ### 2. Instalar o NGINX Ingress Controller
 
-```
+```bash
 kubectl apply -f [https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml](https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml)
 
 kubectl wait --namespace ingress-nginx \
@@ -44,7 +44,7 @@ kubectl wait --namespace ingress-nginx \
 
 ### 3. Aplicar os manifestos da aplicação
 
-```
+```bash
 kubectl apply -f namespace.yaml
 kubectl apply -f database/
 kubectl apply -f backend/
@@ -54,7 +54,7 @@ kubectl apply -f ingress/
 
 ### 4. Verificar status dos recursos
 
-```
+```bash
 kubectl get pods,pvc,svc -n database
 kubectl get pods,svc,ingress -n app
 ```
@@ -67,13 +67,13 @@ Sob status de `Running` dos Pods:
 ## Teste de Persistência
 Para validar que os dados sobrevivem a reinícios:
 
-```
+```bash
 kubectl delete pod postgres-0 -n database
 kubectl get pods -n database -w
 ```
 Sob status de `Running` do pod:
 
-```
+```bash
 curl http://localhost/api/mensagens
 ```
 
